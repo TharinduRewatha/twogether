@@ -1,0 +1,11 @@
+node_modules
+.next
+.git
+.env*
+!.env.example
+.vscode
+coverage
+tests
+*.log
+.DS_Store
+deploy/oracle/.env*

@@ -3,6 +3,8 @@
 Twogether needs **long-lived WebSocket connections** for real-time play. Choose one of these setups:
 
 ## Option A: one Node service (recommended, simplest)
+
+> 👉 **Step-by-step for a free Oracle Cloud server: [DEPLOY_ORACLE.md](DEPLOY_ORACLE.md)** (Docker + Caddy auto-HTTPS, files in `deploy/oracle/`).
 Run `server.ts` (Next.js + Socket.IO on one port) on any platform that runs a persistent Node process:
 Railway, Render, Fly.io, DigitalOcean App Platform, a VPS, or Docker.
 
@@ -16,17 +18,10 @@ npm start             # NODE_ENV=production tsx server.ts
 - Set `PORT` if the platform requires it.
 - Leave `NEXT_PUBLIC_SOCKET_URL` empty, because sockets share the origin.
 
-Minimal Dockerfile:
-```dockerfile
-FROM node:22-alpine
-WORKDIR /app
-COPY package*.json ./
-RUN npm ci
-COPY . .
-RUN npm run build
-ENV NODE_ENV=production
-EXPOSE 3000
-CMD ["npm", "start"]
+A production `Dockerfile` (multi-arch, non-root, health check) is included in the repo root:
+```bash
+docker build --build-arg NEXT_PUBLIC_SITE_URL=https://yourdomain.com -t twogether .
+docker run -d --env-file .env.production -p 3000:3000 twogether
 ```
 
 ## Option B: Vercel (web) + a separate realtime service

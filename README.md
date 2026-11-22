@@ -135,6 +135,7 @@ docs/                          # architecture & guides
 - [docs/DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md): collections, fields, indexes
 - [docs/MULTIPLAYER_ARCHITECTURE.md](docs/MULTIPLAYER_ARCHITECTURE.md): sockets, sync, consistency
 - [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): production deployment, OAuth, Cloudinary, TURN
+- [docs/DEPLOY_ORACLE.md](docs/DEPLOY_ORACLE.md): **free 24/7 hosting on Oracle Cloud, step by step**
 
 ## Testing
 ```bash
