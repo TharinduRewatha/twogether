@@ -1,0 +1,9 @@
+{
+  "name": "Twogether — Games for Couples",
+  "short_name": "Twogether",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#fff9f5",
+  "theme_color": "#e0679e",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

@@ -1,26 +1,147 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fff9f5;
+  --foreground: #2f2140;
+  --card: #ffffff;
+  --muted: #f6eef3;
+  --muted-foreground: #7a6a88;
+  --border: #f0e2ea;
+  --ring: #d78bc0;
+  --primary: #e0679e;
+  --primary-foreground: #ffffff;
+  --secondary: #efe7ff;
+  --secondary-foreground: #4b3a78;
+  --accent: #ffe7ef;
+  --lavender: #a78bfa;
+  --rose: #f08fb8;
+  --peach: #ffd5c2;
+  --cream: #fff4ea;
+  --plum: #4a2c5f;
+  --success: #4fb38a;
+  --danger: #e25c6f;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-lavender: var(--lavender);
+  --color-rose: var(--rose);
+  --color-peach: var(--peach);
+  --color-cream: var(--cream);
+  --color-plum: var(--plum);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.75rem;
+  --shadow-soft: 0 10px 40px -12px rgb(176 98 160 / 0.25);
+  --shadow-glow: 0 0 0 1px rgb(255 255 255 / 0.6), 0 18px 50px -18px rgb(167 139 250 / 0.55);
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-heartbeat: heartbeat 1.6s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.2s linear infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@keyframes float {
+  0%, 100% { transform: translateY(0) }
+  50% { transform: translateY(-10px) }
+}
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1) }
+  15% { transform: scale(1.15) }
+  30% { transform: scale(1) }
+  45% { transform: scale(1.1) }
+}
+@keyframes shimmer {
+  from { background-position: -200% 0 }
+  to { background-position: 200% 0 }
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* soft dreamy backdrop used across the app */
+.bg-dreamy {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgb(255 214 232 / 0.65), transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, rgb(221 208 255 / 0.6), transparent 60%),
+    radial-gradient(700px 500px at 50% 120%, rgb(255 228 210 / 0.6), transparent 60%),
+    var(--background);
+}
+
+.glass {
+  background: rgb(255 255 255 / 0.66);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #e0679e, #b07ae8 60%, #8f7ff0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-love {
+  background-image: linear-gradient(120deg, #f08fb8, #c48ef0 55%, #a78bfa);
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f6eef3 25%, #fdf6fa 37%, #f6eef3 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+/* prose for blog & SEO content */
+.prose-love h2 { font-family: var(--font-display), serif; font-size: 1.6rem; font-weight: 600; margin: 2rem 0 0.75rem; color: var(--plum) }
+.prose-love h3 { font-size: 1.15rem; font-weight: 700; margin: 1.5rem 0 0.5rem; color: var(--plum) }
+.prose-love p { line-height: 1.8; margin: 0 0 1rem; color: #4a3a58 }
+.prose-love ul { list-style: disc; padding-left: 1.25rem; margin: 0 0 1rem }
+.prose-love ol { list-style: decimal; padding-left: 1.25rem; margin: 0 0 1rem }
+.prose-love li { margin: 0.35rem 0; line-height: 1.7; color: #4a3a58 }
+.prose-love a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px }
+.prose-love strong { color: var(--plum) }
+
+/* hide scrollbars on horizontal chip rows */
+.no-scrollbar::-webkit-scrollbar { display: none }
+.no-scrollbar { scrollbar-width: none }
+
+/* card flip */
+.perspective { perspective: 900px }
+.preserve-3d { transform-style: preserve-3d }
+.backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important }
 }
